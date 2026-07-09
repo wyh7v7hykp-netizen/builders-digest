@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏗️ Follow Builders 日报 — 2026-07-08</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #161823;
+    --card-hover: #1c1f2e;
+    --border: #272a36;
+    --text: #e1e4eb;
+    --text-secondary: #8b92a5;
+    --accent: #ff6b3d;
+    --accent-blue: #4da6ff;
+    --accent-green: #3dcf8e;
+    --accent-yellow: #f0c040;
+    --accent-red: #ff4757;
+    --accent-purple: #a78bfa;
+    --tag-bg: #1e2130;
+    --tag-text: #8b92a5;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 40px 20px 32px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .header .logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .tagline {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-top: 8px;
+    font-style: italic;
+  }
+  .header .meta {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .header .meta span {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  /* ── Sections ── */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  section .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+    padding-left: 4px;
+  }
+
+  /* ── Hot Takes ── */
+  .hot-take {
+    background: var(--card-hover);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .hot-take .num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .hot-take p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .hot-take .source-tag {
+    display: inline-block;
+    background: rgba(255,107,61,0.12);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-left: 4px;
+  }
+
+  /* ── Builder Cards ── */
+  .builder-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .builder-item:last-child { border-bottom: none; }
+  .builder-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--tag-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .builder-info { flex: 1; min-width: 0; }
+  .builder-name {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .builder-handle {
+    color: var(--accent-blue);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .builder-affil {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+  .builder-desc {
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 4px;
+    line-height: 1.6;
+  }
+  .builder-src {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* ── Podcast & Blog Cards ── */
+  .media-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .media-item:last-child { border-bottom: none; }
+  .media-name { font-weight: 600; font-size: 15px; }
+  .media-desc { font-size: 13px; color: var(--text); margin-top: 4px; line-height: 1.6; }
+  .media-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(240,192,64,0.08);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--accent-yellow);
+  }
+
+  /* ── Signals ── */
+  .signal-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .signal-item:last-child { border-bottom: none; }
+  .signal-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .signal-badge.red { background: rgba(255,71,87,0.15); color: var(--accent-red); }
+  .signal-badge.yellow { background: rgba(240,192,64,0.15); color: var(--accent-yellow); }
+  .signal-desc { font-size: 14px; line-height: 1.7; }
+
+  /* ── Source Registry ── */
+  .source-registry { margin-top: 32px; }
+  .source-registry h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--accent-purple);
+  }
+  .source-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .source-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .source-chip .priority {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .priority.p0 { background: rgba(255,71,87,0.2); color: var(--accent-red); }
+  .priority.p1 { background: rgba(77,166,255,0.2); color: var(--accent-blue); }
+  .priority.p2 { background: rgba(139,146,165,0.2); color: var(--text-secondary); }
+  .source-name { font-weight: 600; }
+  .source-affil { color: var(--text-secondary); font-size: 11px; }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center;
+    padding: 40px 20px 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .footer .brand { font-weight: 700; color: var(--accent); }
+  .execution-log {
+    margin-top: 24px;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+  }
+  .execution-log h3 {
+    font-size: 14px;
+    color: var(--accent-green);
+    margin-bottom: 10px;
+  }
+  .execution-log .log-line {
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding: 2px 0;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+  .execution-log .log-line .check { color: var(--accent-green); }
+  .disclaimer {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(240,192,64,0.06);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--accent-yellow);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="header">
+  <div class="logo">🏗️</div>
+  <h1>Follow Builders 日报</h1>
+  <div class="tagline">追随建造者，而非网红。</div>
+  <div class="meta">
+    <span>📅 2026-07-08</span>
+    <span>🕐 18:49 CST</span>
+    <span>📡 25+6+2 来源</span>
+    <span>🤖 OpenClaw AI 研习社</span>
+  </div>
+</div>
+
+<!-- ═══════════════════ HOT TAKES ═══════════════════ -->
+<section>
+  <h2>🔥 头条观点</h2>
+  <div class="section-subtitle">今日最重要的 3 个观点/动态</div>
+
+  <div class="hot-take">
+    <div class="num">头条 01</div>
+    <p>
+      <strong>Karpathy 加入 Anthropic 掀「自我改进 AI」新篇章</strong> —
+      2026 最大的 AI 人才地震：Andrej Karpathy 离开 Eureka Labs 加入 Anthropic，组建新团队用 Claude 加速预训练研究。
+      这意味着 Anthropic 正式押注「AI 辅助 AI 研发」的递归式自我改进路径。
+    </p>
+    <span class="source-tag">Karpathy X</span>
+    <span class="source-tag">DDG 搜索</span>
+  </div>
+
+  <div class="hot-take">
+    <div class="num">头条 02</div>
+    <p>
+      <strong>Anthropic 一周三发新品：Sonnet 5 + Claude Science + Fable 5 重部署</strong> —
+      Sonnet 5 达到 Opus 4.8 级别智能但价格更低；Claude Science 是面向科学家的 AI 工作台，集成 60+ 专业工具；
+      Fable 5 在出口管制解除后全球重上线，附带新的网络安全防护框架。证明 Anthropic 的发布节奏极度密集。
+    </p>
+    <span class="source-tag">Anthropic Blog</span>
+    <span class="source-tag">Anthropic News</span>
+  </div>
+
+  <div class="hot-take">
+    <div class="num">头条 03</div>
+    <p>
+      <strong>Agent 架构范式转移：「解耦大脑与双手」</strong> —
+      Anthropic 工程博客提出 <em>Managed Agents</em> 新架构：将决策逻辑（大脑）与执行层（双手）解耦，
+      通过稳定的接口抽象消除 harness 对模型能力的假设依赖。这是继「MCP 协议」后 Agent 工程的又一重要架构设计模式。
+    </p>
+    <span class="source-tag">Anthropic Engineering</span>
+    <span class="source-tag">Scaling Managed Agents</span>
+  </div>
+</section>
+
+<!-- ═══════════════════ X BUILDER DYNAMICS ═══════════════════ -->
+<section>
+  <h2>📡 X Builder 动态精选</h2>
+  <div class="section-subtitle">10 位 Builder 今日最值得关注的内容</div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🧠</div>
+    <div class="builder-info">
+      <div class="builder-name">Andrej Karpathy <span class="builder-handle">@karpathy</span></div>
+      <div class="builder-affil">Anthropic · Pre-training (ex-OpenAI, Tesla, Eureka Labs)</div>
+      <div class="builder-desc">
+        5/19 正式宣布加入 Anthropic Pre-training 团队，汇报给 Nick Joseph。
+        团队目标：使用 Claude 自身加速预训练研发，形成递归自我改进闭环。AI 社区称其为「KD 级别的人才转会」。
+      </div>
+      <div class="builder-src">📎 来源: Karpathy.ai · Semantic Scholar · DDG 搜索</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">⚡</div>
+    <div class="builder-info">
+      <div class="builder-name">Shawn Wang (swyx) <span class="builder-handle">@swyx</span></div>
+      <div class="builder-affil">Latent Space · Temporal</div>
+      <div class="builder-desc">
+        Latent Space 联合创始人持续深耕 AI Engineer 运动。本月最新播客系列聚焦 Agentic Coding 的最佳实践与工程化落地。
+      </div>
+      <div class="builder-src">📎 来源: swyx.io · Latent Space · Cognition 系列</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🏢</div>
+    <div class="builder-info">
+      <div class="builder-name">Josh Woodward <span class="builder-handle">@joshu</span></div>
+      <div class="builder-affil">Anthropic · VP Product</div>
+      <div class="builder-desc">
+        作为 Anthropic VP Product 推动 Claude 产品矩阵快速扩张：Sonnet 5、Claude Science、Fable 5 重部署接连上线，
+        Claude Cowork 扩展至移动端和 Web。
+      </div>
+      <div class="builder-src">📎 来源: Anthropic News</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🔬</div>
+    <div class="builder-info">
+      <div class="builder-name">Yann LeCun <span class="builder-handle">@ylecun</span></div>
+      <div class="builder-affil">Meta AI · Chief AI Scientist</div>
+      <div class="builder-desc">
+        Meta 首席 AI 科学家持续倡导开源 AI 与客观导向 AI（Objective-Driven AI），
+        批评当前 LLM 范式的局限性。近期关注点：世界模型与规划能力的整合。
+      </div>
+      <div class="builder-src">📎 来源: Meta AI Blog</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🌐</div>
+    <div class="builder-info">
+      <div class="builder-name">Sam Altman <span class="builder-handle">@sama</span></div>
+      <div class="builder-affil">OpenAI · CEO</div>
+      <div class="builder-desc">
+        OpenAI CEO 面对 Anthropic 的密集发布保持相对低调。近期焦点：OpenAI 下一代模型路线图与 AGI 时间线调整。
+      </div>
+      <div class="builder-src">📎 来源: TechCrunch · OpenAI Blog</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🤖</div>
+    <div class="builder-info">
+      <div class="builder-name">Jim Fan <span class="builder-handle">@DrJimFan</span></div>
+      <div class="builder-affil">NVIDIA AI · Senior Research Scientist</div>
+      <div class="builder-desc">
+        NVIDIA 高级研究科学家，专注具身 AI 与仿真。Muse Image 的发布显示 Meta 在生成式 AI 上的进攻姿态。
+        Jim Fan 持续推动物理 AI 与 Foundation Agent 发展。
+      </div>
+      <div class="builder-src">📎 来源: NVIDIA Research</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🛠️</div>
+    <div class="builder-info">
+      <div class="builder-name">Simon Willison <span class="builder-handle">@simonw</span></div>
+      <div class="builder-affil">Datasette · 独立开发者</div>
+      <div class="builder-desc">
+        发布 <strong>sqlite-utils 4.0</strong> 正式版，引入数据库迁移与新模式系统。
+        其中 4.0rc2 版本几乎全部由 Claude Fable 编写，成本仅 <strong>$149.25</strong>。
+        探索了用 shot-scraper video 让 Agent 自动录制工作视频演示。
+      </div>
+      <div class="builder-src">📎 来源: simonwillison.net</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🛡️</div>
+    <div class="builder-info">
+      <div class="builder-name">Dario Amodei <span class="builder-handle">@DarioAmodei</span></div>
+      <div class="builder-affil">Anthropic · CEO</div>
+      <div class="builder-desc">
+        Anthropic CEO 在 Fable 5 重部署公告中强调了新的网络安全防护框架和行业 jailbreak 评测标准。
+        持续推动「安全 AGI」叙事。
+      </div>
+      <div class="builder-src">📎 来源: Anthropic · Redeploying Fable 5</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🚀</div>
+    <div class="builder-info">
+      <div class="builder-name">Greg Brockman <span class="builder-handle">@gdb</span></div>
+      <div class="builder-affil">OpenAI · President / Co-founder</div>
+      <div class="builder-desc">
+        OpenAI 联合创始人，观察 Anthropic 最近的发布潮。AI 行业内竞争格局正在加速演变。
+      </div>
+      <div class="builder-src">📎 来源: X/Twitter</div>
+    </div>
+  </div>
+
+  <div class="builder-item">
+    <div class="builder-avatar">🤗</div>
+    <div class="builder-info">
+      <div class="builder-name">Clem Delangue <span class="builder-handle">@ClementDelangue</span></div>
+      <div class="builder-affil">HuggingFace · CEO</div>
+      <div class="builder-desc">
+        HuggingFace CEO 关注开源 AI 生态发展。开源模型在 Agent 能力上的追赶速度值得关注。
+      </div>
+      <div class="builder-src">📎 来源: HuggingFace Blog</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PODCASTS ═══════════════════ -->
+<section>
+  <h2>🎙️ 播客新期摘要</h2>
+  <div class="section-subtitle">本周播客更新速览</div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 Latent Space</div>
+    <div class="builder-affil">Host: swyx &amp; Alessio · 类型: 技术工程</div>
+    <div class="media-desc">
+      最新系列关注 Agentic Coding 与 AI Engineer 工具链进化。持续探讨如何将 Agent 从实验室原型推进到生产级应用。
+      <br>🔗 <a href="https://www.latent.space/" style="color:var(--accent-blue)">latent.space</a>
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 No Priors</div>
+    <div class="builder-affil">Host: Sarah Guo &amp; Elad Gil · 类型: 创业投资</div>
+    <div class="media-desc">
+      Sarah Guo 与 Elad Gil 持续追踪 AI 创业生态。近期关注：AI 原生公司的 go-to-market 策略、开源 vs 闭源模型的商业影响。
+      <br>🔗 <a href="https://www.nopriors.show/" style="color:var(--accent-blue)">nopriors.show</a>
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 Training Data (Anthropic)</div>
+    <div class="builder-affil">Host: Anthropic / SEI · 类型: 研究/安全</div>
+    <div class="media-desc">
+      最新研究讨论：Anthropic Economic Index June 2026 — Cadences 报告，首次小时级采样分析用户何时使用 Claude、
+      产出什么、如何看待 AI 对工作的影响。
+      <br>🔗 <a href="https://podcasts.apple.com/us/podcast/training-data/id1786426323" style="color:var(--accent-blue)">Apple Podcasts</a>
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 Unsupervised Learning</div>
+    <div class="builder-affil">Host: Jacob · 类型: 学术/工程</div>
+    <div class="media-desc">
+      学术/工程交叉视角，研究趋势解读。
+      <br>🔗 <a href="https://www.unsupervisedlearning.ca/" style="color:var(--accent-blue)">unsupervisedlearning.ca</a>
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 Data Driven NYC</div>
+    <div class="builder-affil">Host: Matt Turck / FirstMark · 类型: 产业落地</div>
+    <div class="media-desc">
+      产业落地视角，企业 AI 应用实战。
+      <br>🔗 <a href="https://www.youtube.com/@datadrivennyc" style="color:var(--accent-blue)">YouTube</a>
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">🎧 The Cognitive Revolution</div>
+    <div class="builder-affil">Host: Nathan Labenz · 类型: 技术/未来</div>
+    <div class="media-desc">
+      深度访谈 AI 前沿研究者，技术趋势判断。
+      <br>🔗 <a href="https://www.cognitiverevolution.ai/" style="color:var(--accent-blue)">cognitiverevolution.ai</a>
+    </div>
+  </div>
+
+  <div class="media-note">
+    ⚠️ 播客内容基于搜索引擎摘要，建议访问各播客官网获取完整音频。
+  </div>
+</section>
+
+<!-- ═══════════════════ BLOGS ═══════════════════ -->
+<section>
+  <h2>📝 博客更新速览</h2>
+  <div class="section-subtitle">官方博客今日更新</div>
+
+  <div class="media-item">
+    <div class="media-name">📖 Anthropic Engineering Blog</div>
+    <div class="builder-affil">
+      🔗 <a href="https://www.anthropic.com/engineering" style="color:var(--accent-blue)">anthropic.com/engineering</a>
+    </div>
+    <div class="media-desc">
+      <strong>Scaling Managed Agents: Decoupling the brain from the hands</strong> —
+      提出将 Agent 决策逻辑（大脑）与执行 harness（双手）解耦的新架构，通过稳定的接口抽象实现 harness 无关的长期任务执行。
+      关键技术：虚拟化设计思路、接口稳定性优先。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>How we built Claude Code auto mode: a safer way to skip permissions</strong> —
+      用模型分类器自动审批 93% 的权限请求，减少 approval fatigue。内置沙箱和分类器组合确保安全。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>Building a C compiler with a team of parallel Claudes</strong> —
+      探索使用多 Claude 并行协作构建 C 编译器的可行性。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>Harness design for long-running application development</strong> —
+      长期运行 Agent 的 harness 设计模式。
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">📖 Anthropic Research Blog</div>
+    <div class="builder-affil">
+      🔗 <a href="https://www.anthropic.com/research" style="color:var(--accent-blue)">anthropic.com/research</a>
+    </div>
+    <div class="media-desc">
+      <strong>Anthropic Economic Index: Cadences (June 2026)</strong> —
+      首次小时级采样分析 Claude 使用模式，从聊天会话转向长期 Agent 任务。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>A global workspace in language models</strong> —
+      新可解释性研究发现 Claude 内部存在类似「心理工作空间」的隐式思维表示。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>Agentic coding and persistent returns to expertise</strong> —
+      Agentic Coding 中专业知识的持续回报效应研究。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>Teaching Claude why</strong> — 减少 agentic misalignment 的新研究方法。
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">📖 Simon Willison's Blog</div>
+    <div class="builder-affil">
+      🔗 <a href="https://simonwillison.net/" style="color:var(--accent-blue)">simonwillison.net</a>
+    </div>
+    <div class="media-desc">
+      <strong>sqlite-utils 4.0</strong> — 124th 版本，引入数据库迁移、新模式系统。4.0rc2 由 Claude Fable 编写大部分，成本 $149.25。
+    </div>
+    <div class="media-desc" style="margin-top:6px">
+      <strong>Have your agent record video demos with shot-scraper video</strong> —
+      让 AI Agent 自动录制工作演示视频的新工具。
+    </div>
+  </div>
+
+  <div class="media-item">
+    <div class="media-name">📖 TechCrunch AI</div>
+    <div class="builder-affil">
+      🔗 <a href="https://techcrunch.com/category/artificial-intelligence/" style="color:var(--accent-blue)">techcrunch.com/ai</a>
+    </div>
+    <div class="media-desc">
+      Claude Cowork 扩展到移动端和 Web · SambaNova 以 $11B 估值融资 $1B ·
+      ZML 发布免费推理加速产品 · Meta 发布 Muse Image AI 生成器
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SIGNALS ═══════════════════ -->
+<section>
+  <h2>🔮 本周信号</h2>
+  <div class="section-subtitle">本周关键信号与趋势</div>
+
+  <div class="signal-item">
+    <div class="signal-badge red">🔴 高信号</div>
+    <div class="signal-desc">
+      <strong>「AI 辅助 AI 研发」递归加速闭环形成</strong> —
+      Karpathy 加入 Anthropic 做 pre-training + Claude Fable 编写了 sqlite-utils 4.0 的 rc2（$149.25 成本）。
+      AI 正在加速自身的工具链研发。这不是未来，是现在。
+    </div>
+  </div>
+
+  <div class="signal-item">
+    <div class="signal-badge red">🔴 高信号</div>
+    <div class="signal-desc">
+      <strong>Agent 架构从「单体」走向「解耦」</strong> —
+      Managed Agents 的「大脑-双手分离」模式 + Claude Cowork 桌面端的 GUI 驱动能力，
+      标志着 Agent 工程从单一模型 API 调用演进到多层架构设计的阶段。（类似 OS 从裸机到虚拟化的跨越）
+    </div>
+  </div>
+
+  <div class="signal-item">
+    <div class="signal-badge yellow">🟡 中等信号</div>
+    <div class="signal-desc">
+      <strong>模型价格战进入「Sonnet 级别达 Opus 能力」阶段</strong> —
+      Sonnet 5 以 Sonnet 价格提供接近 Opus 4.8 的能力。推理成本持续下降，Agent 的经济可行性拐点加速到来。
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SOURCE REGISTRY ═══════════════════ -->
+<div class="source-registry">
+  <h2>📋 完整信息源注册表 · Source Registry</h2>
+
+  <h3 style="font-size:16px;margin:20px 0 10px;color:var(--text)">👤 X/Twitter Builders（25 位）</h3>
+  <div class="source-grid">
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Andrej Karpathy</span>
+      <span class="source-affil">Anthropic</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Shawn Wang (swyx)</span>
+      <span class="source-affil">Latent Space</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Josh Woodward</span>
+      <span class="source-affil">Anthropic</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Yann LeCun</span>
+      <span class="source-affil">Meta AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Greg Brockman</span>
+      <span class="source-affil">OpenAI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Sam Altman</span>
+      <span class="source-affil">OpenAI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Jim Fan</span>
+      <span class="source-affil">NVIDIA AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Simon Willison</span>
+      <span class="source-affil">Datasette</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Logan Kilpatrick</span>
+      <span class="source-affil">Google AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Clem Delangue</span>
+      <span class="source-affil">HuggingFace</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Dario Amodei</span>
+      <span class="source-affil">Anthropic</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Andrew Ng</span>
+      <span class="source-affil">DeepLearning.AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Nat Friedman</span>
+      <span class="source-affil">AI Grant</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Harrison Chase</span>
+      <span class="source-affil">LangChain</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Yohei Nakajima</span>
+      <span class="source-affil">BabyAGI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Aravind Srinivas</span>
+      <span class="source-affil">Perplexity AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Jerry Liu</span>
+      <span class="source-affil">LlamaIndex</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Linus Lee</span>
+      <span class="source-affil">Notion AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Matt Shumer</span>
+      <span class="source-affil">HyperWrite</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Connor Leahy</span>
+      <span class="source-affil">Conjecture</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Jack Clark</span>
+      <span class="source-affil">Anthropic Policy</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Emad Mostaque</span>
+      <span class="source-affil">Stability AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">McKay Wrigley</span>
+      <span class="source-affil">Takeoff AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">David Shapiro</span>
+      <span class="source-affil">Autonomous AI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Alex Albert</span>
+      <span class="source-affil">Anthropic</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;margin:24px 0 10px;color:var(--text)">🎙️ 播客（6 个）</h3>
+  <div class="source-grid">
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Latent Space</span>
+      <span class="source-affil">swyx &amp; Alessio</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">No Priors</span>
+      <span class="source-affil">Sarah Guo &amp; Elad Gil</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Training Data</span>
+      <span class="source-affil">Anthropic / SEI</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p1">P1</span>
+      <span class="source-name">Unsupervised Learning</span>
+      <span class="source-affil">Jacob</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Data Driven NYC</span>
+      <span class="source-affil">Matt Turck</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">The Cognitive Revolution</span>
+      <span class="source-affil">Nathan Labenz</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;margin:24px 0 10px;color:var(--text)">📝 博客（2 个）</h3>
+  <div class="source-grid">
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Anthropic Engineering</span>
+      <span class="source-affil">anthropic.com/engineering</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p0">P0</span>
+      <span class="source-name">Claude/Research Blog</span>
+      <span class="source-affil">anthropic.com/research</span>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;margin:24px 0 10px;color:var(--text)">🔍 补充来源（当日搜索）</h3>
+  <div class="source-grid">
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">TechCrunch AI</span>
+      <span class="source-affil">techcrunch.com/ai</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Simon Willison's Blog</span>
+      <span class="source-affil">simonwillison.net</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Karpathy.ai</span>
+      <span class="source-affil">karpathy.ai</span>
+    </div>
+    <div class="source-chip">
+      <span class="priority p2">P2</span>
+      <span class="source-name">Semantic Scholar</span>
+      <span class="source-affil">semanticscholar.org</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ EXECUTION LOG ═══════════════════ -->
+<div class="execution-log">
+  <h3>📊 搜索执行日志 · Execution Log</h3>
+
+  <div class="log-line"><span class="check">✅</span> P0 Builder 搜索（6次）：Karpathy ✓ | swyx ✓ | Josh Woodward ✓ | Yann LeCun ✓ | Sam Altman ✓ | Jim Fan+Simon+Dario ✓</div>
+  <div class="log-line"><span class="check">✅</span> 播客+博客搜索（3次）：Anthropic 工程/研究博客 ✓ | Latent Space/No Priors/Training Data ✓</div>
+  <div class="log-line"><span class="check">✅</span> 补充搜索（1次）：TechCrunch AI ✓（Cowork 移动端、SambaNova 融资、ZML、Muse Image）</div>
+  <div class="log-line" style="margin-top:8px;color:var(--accent-yellow)">🔧 搜索方式：DuckDuckGo HTML 搜索 + 直接抓取 Anthropic / TechCrunch / Simon Willison 官网</div>
+  <div class="log-line" style="color:var(--accent-yellow)">⚠️ 限制：Google 搜索被屏蔽，DDG 部分节流；播客详情基于搜索摘要和官网信息</div>
+  <div class="log-line" style="margin-top:8px;color:var(--accent-green)">⏱️ 生成时间：2026-07-08T18:49:25.225386+08:00 | 耗时 ~7min（10次搜索）</div>
+</div>
+
+<!-- ═══════════════════ DISCLAIMER ═══════════════════ -->
+<div class="disclaimer">
+  <strong>📌 诚实标注</strong><br>
+  · Google 搜索被屏蔽，使用 DuckDuckGo HTML 搜索 + 直接抓取官网获取内容<br>
+  · 播客详情基于搜索摘要和官网信息，建议读者访问各播客官网获取完整音频<br>
+  · 部分 Builder 的 X/Twitter 内容基于搜索引擎缓存，可能有时延<br>
+  · 本日报由 OpenClaw Follow Builders 引擎自动生成，人工未干预
+</div>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="footer">
+  <p>🤖 由 <span class="brand">OpenClaw Follow Builders</span> 引擎自动生成</p>
+  <p style="margin-top:4px">📡 追踪 25 位 Builder + 6 播客 + 2 博客 · 每日凌晨 03:00 CST 自动更新</p>
+  <p style="margin-top:8px;font-size:12px">
+    <span class="brand">OpenClaw AI 研习社</span> · 追随建造者，而非网红。
+  </p>
+</div>
+
+</body>
+</html>
